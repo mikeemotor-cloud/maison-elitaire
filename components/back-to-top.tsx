@@ -1,0 +1,2 @@
+'use client'; import {ArrowUp} from 'lucide-react'; import {useEffect,useState} from 'react';
+export function BackToTop(){const[v,setV]=useState(false);useEffect(()=>{const f=()=>setV(scrollY>600);addEventListener('scroll',f);return()=>removeEventListener('scroll',f)},[]);return <button aria-label="Back to top" onClick={()=>scrollTo({top:0,behavior:'smooth'})} className={`fixed z-40 right-5 bottom-5 w-11 h-11 rounded-full bg-[#29211c] text-white grid place-items-center transition ${v?'opacity-100':'opacity-0 pointer-events-none'}`}><ArrowUp size={16}/></button>}
